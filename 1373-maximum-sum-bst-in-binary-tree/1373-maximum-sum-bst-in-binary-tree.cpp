@@ -10,31 +10,33 @@
  * };
  */
 class Solution {
-    int maxSum = 0;
+
+    int maxSum=0;
 
     struct nodeInfo{
         bool isBST;
         int minVal, maxVal, sum;
     };
-        nodeInfo dfs(TreeNode* root){
-        if(!root)return{true,INT_MAX, INT_MIN, 0};
 
-        auto left = dfs(root->left);    
+    nodeInfo dfs(TreeNode* root){
+        if(!root)return{true,INT_MAX, INT_MIN,0};
+
+        auto left = dfs(root->left);
         auto right = dfs(root->right);
 
-        if(left.isBST && right.isBST && left.maxVal < root->val && right.minVal > root->val){
-            int currSum = left.sum + right.sum + root->val;
-            maxSum = max(currSum , maxSum);
+        if(left.isBST && right.isBST && left.maxVal<root->val && right.minVal>root->val){
+            int curr = left.sum + right.sum + root->val;
+            maxSum = max(maxSum,curr);
 
-            return{true, min(root->val, left.minVal), max(root->val, right.maxVal), currSum};
+            return{true, min(root->val,left.minVal), max(root->val, right.maxVal), curr};
         }
 
-        return {false, 0,0,0};
+        return{false,0,0,0};
     }
 
-    public:
+public:
     int maxSumBST(TreeNode* root) {
         dfs(root);
         return maxSum;
-    }     
+    }
 };
