@@ -23,20 +23,19 @@ class Solution {
     Node* dfs(Node* node, unordered_map<Node*,Node*>& visited){
         if(visited.find(node)!=visited.end()){
             return visited[node];
-        }
+        }   
         Node* clone = new Node(node->val);
         visited[node]=clone;
 
-        for(Node* neighbor:node->neighbors){
-            clone->neighbors.push_back(dfs(neighbor,visited));
+        for(Node* buddy : node->neighbors){
+            clone->neighbors.push_back(dfs(buddy,visited));
         }
         return clone;
     }
-
 public:
     Node* cloneGraph(Node* node) {
         if(!node)return nullptr;
-        unordered_map<Node*,Node*>visited;
+        unordered_map<Node*, Node*>visited;
         return dfs(node,visited);
-    }   
+    }
 };
